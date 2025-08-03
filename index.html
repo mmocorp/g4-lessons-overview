@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Development G4 Lessons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(90deg, #007acc, #00aaff);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    main {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+      animation: fadeIn 1s ease-in;
+    }
+    section {
+      margin-bottom: 2rem;
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    section:hover {
+      transform: scale(1.02);
+    }
+    h2 {
+      color: #007acc;
+      border-left: 5px solid #00aaff;
+      padding-left: 10px;
+    }
+    a {
+      color: #0056b3;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .date {
+      font-weight: bold;
+    }
+    #search {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #007acc;
+      color: white;
+      margin-top: 2rem;
+    }
+    button.download {
+      background: #00aaff;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      transition: background 0.3s;
+    }
+    button.download:hover {
+      background: #007acc;
+    }
+    input[type="text"], input[type="number"] {
+      padding: 8px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .todo-item {
+      margin-top: 8px;
+    }
+    .calculator input {
+      width: 60px;
+      text-align: center;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Web Development G4 - Lessons Overview</h1>
+    <p>A journey through HTML, CSS, JavaScript, and Projects</p>
+  </header>
+  <main>
+    <input type="text" id="search" placeholder="Search topics, dates, or keywords...">
+    <button class="download" onclick="downloadSite()">Download Website as HTML</button>
+
+    <div id="content">
+      <section>
+        <h2>🚀 Projects & Advanced Topics</h2>
+        <h3>🧮 Calculator</h3>
+        <div class="calculator">
+          <input type="number" id="num1" placeholder="First">
+          <input type="number" id="num2" placeholder="Second">
+          <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">×</option>
+            <option value="/">÷</option>
+          </select>
+          <button onclick="calculate()">=</button>
+          <span id="calcResult"></span>
+        </div>
+
+        <h3>📝 ToDo List</h3>
+        <input type="text" id="todoInput" placeholder="Add a task">
+        <button onclick="addTask()">Add</button>
+        <ul id="todoList"></ul>
+
+        <h3>🚀 more projects:</h3>
+        
+     <ul>
+      <li>https://2mmo2.github.io/PAGEFORGE-MMO/</li>
+      <br>
+      <li>https://2mmo2.github.io/mmo-official/</li>
+      <br>
+      <li>https://2mmo2.github.io/HHO-brilliant-minds/</li><br>
+      <li>https://2mmo2.github.io/elitium/</li>
+      <br>
+      <li>https://2mmo2.github.io/cake-haven/</li>
+     </ul>
+        <h3>📺 visit our channel</h3>
+<a href="https://www.youtube.com/@M.M.O.OFFICAL"><button><img src="https://yt3.ggpht.com/9eWZO7bQwuII2-svBupZeuyRTFYTUEyF-g0ICqZat-xJnojvSSHJdNJ73N2dMzx3cknZq-xjSw=s88-c-k-c0x00ffffff-no-rj" alt=""></button></a>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2025 Web Development G4 BY OMAR MOHAMED</p>
+  </footer>
+  <script>
+    const searchInput = document.getElementById('search');
+    const content = document.getElementById('content');
+
+    searchInput.addEventListener('input', function () {
+      const keyword = this.value.toLowerCase();
+      const sections = content.querySelectorAll('section');
+      sections.forEach(section => {
+        const text = section.innerText.toLowerCase();
+        section.style.display = text.includes(keyword) ? 'block' : 'none';
+      });
+    });
+
+    function downloadSite() {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'web-development-g4.html';
+      a.click();
+    }
+
+    function calculate() {
+      const num1 = parseFloat(document.getElementById('num1').value);
+      const num2 = parseFloat(document.getElementById('num2').value);
+      const op = document.getElementById('operator').value;
+      let result;
+      if (!isNaN(num1) && !isNaN(num2)) {
+        switch (op) {
+          case '+': result = num1 + num2; break;
+          case '-': result = num1 - num2; break;
+          case '*': result = num1 * num2; break;
+          case '/': result = num2 !== 0 ? num1 / num2 : 'Error'; break;
+        }
+        document.getElementById('calcResult').textContent = `Result: ${result}`;
+      } else {
+        document.getElementById('calcResult').textContent = 'Please enter valid numbers';
+      }
+    }
+
+    function addTask() {
+      const input = document.getElementById('todoInput');
+      const taskText = input.value.trim();
+      if (taskText) {
+        const li = document.createElement('li');
+        li.className = 'todo-item';
+        li.textContent = taskText;
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = '✖';
+        removeBtn.style.marginLeft = '10px';
+        removeBtn.onclick = () => li.remove();
+        li.appendChild(removeBtn);
+        document.getElementById('todoList').appendChild(li);
+        input.value = '';
+      }
+    }
+  </script>
+</body>
+</html>
